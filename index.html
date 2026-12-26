@@ -128,6 +128,7 @@ const stories = [
   }
 ];
 
+const evidence = {"0": ["ولدت أنا ورسول الله صلى الله عليه وسلم عام الفيل", "ฉันและท่านรอซูลุลลอฮ์ ﷺ เกิดในปีช้าง", "السيرة النبوية — ابن هشام، تحقيق السقا، ج 1 ص 159", "https://hadits.net/ar/sirah/books/ibn-hisham/181-1"], "1": ["فاسترضع له امرأة من بني سعد بن بكر يقال لها حليمة ابنة أبي ذؤيب", "ได้จัดหาแม่นมจากบนูสะอ์ด บินบักร์ ชื่อฮะลีมะฮ์ บุตรีอบูซุอัยบ์", "السيرة النبوية — ابن هشام، تحقيق السقا، ج 1، باب ولادة رسول الله ورضاعته", "https://hadits.net/ar/sirah/books/ibn-hisham/181-1"], "2": ["فلما بلغ رسول الله صلى الله عليه وسلم ست سنين توفيت أمه آمنة بنت وهب", "เมื่อท่านรอซูลุลลอฮ์ ﷺ อายุหกปี มารดาของท่าน อามินะฮ์ บินติวะฮ์บ เสียชีวิต", "السيرة النبوية — ابن هشام، باب وفاة آمنة، طبعة السقا 1955", "https://www.islambook.com/ig/library/10621?chapter=43"], "10": ["فإن بها ملكا لا يظلم عنده أحد", "เพราะที่นั่นมีกษัตริย์ผู้ซึ่งไม่มีผู้ใดถูกอธรรมภายใต้การปกครองของเขา", "السيرة النبوية — ابن هشام، تحقيق طه عبد الرؤوف، ج 1 ص 280", "https://hadits.net/ar/sirah/books/ibn-hisham-taha/275"]};
 const app = document.getElementById("app");
 function home() {
   app.innerHTML = "<header>อัสสะลามุอะลัยกุม<h1>ประวัติศาสตร์อิสลาม</h1>เลือกเรื่องที่อยากอ่าน</header><main>" +
@@ -140,7 +141,7 @@ function read(i) {
   const s = stories[i];
   const last = i === stories.length - 1;
   app.innerHTML = `<main><button class="back" onclick="home()">‹ กลับ</button>
-    <div class="pic">${i+1}</div><h1>${s.title}</h1><small>${s.info}</small><p>${s.text}</p>
+    <div class="pic">${i+1}</div><h1>${s.title}</h1><small>${s.info}</small><p>${s.text}</p>${evidence[i] ? `<section style="background:#eaf0ff;padding:16px;border-radius:18px"><h2>หลักฐานจากกีตาบ تراث</h2><p lang="ar" dir="rtl">${evidence[i][0]}</p><h3>คำแปลไทย</h3><p>${evidence[i][1]}</p><small>${evidence[i][2]}</small><p><a href="${evidence[i][3]}" target="_blank" rel="noopener">อ่านต้นฉบับ</a></p><small>ข้อความคัดบางส่วนจากรายงานในตำรา ไม่ใช่การรับรองความถูกต้องของสายรายงาน</small></section>` : `<small>เนื้อหาเดิม — ยังไม่ได้ตรวจสอบหลักฐานต้นฉบับ</small>`}
     <button class="btn" onclick="${last ? "home()" : "read(" + (i+1) + ")"}">${last ? "กลับหน้าแรก" : "ตอนต่อไป ›"}</button></main>`;
   scrollTo(0, 0);
 }
