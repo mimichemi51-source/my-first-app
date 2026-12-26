@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ประวัติศาสตร์อิสลาม</title>
+<style>
+body{margin:0;font-family:sans-serif;color:#172033;background:#fff}
+header{background:#1e3a8a;color:#fff;padding:36px 24px 26px;border-radius:0 0 28px 28px}
+h1{margin:6px 0}
+main{padding:20px}
+.card{display:flex;gap:16px;align-items:center;width:100%;border:0;background:#eaf0ff;border-radius:18px;padding:18px;margin-bottom:14px;text-align:left;font-size:18px;color:#172033}
+.num{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:#1e3a8a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.btn{width:100%;height:54px;border:0;border-radius:16px;background:#1e3a8a;color:#fff;font-size:18px;margin-top:20px}
+.back{border:0;background:none;color:#1e3a8a;font-size:18px;padding:12px 0}
+.pic{height:150px;border-radius:22px;background:#1e3a8a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:56px}
+p{font-size:19px;line-height:1.8}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const stories = [
+  {title:"ประสูติ", info:"ราว ค.ศ. 570 · มักกะฮ์",
+   text:"ท่านนบีมุฮัมมัด (ซ.ล.) ประสูติที่เมืองมักกะฮ์ ในตระกูลบนูฮาชิม เผ่ากุเรช บิดาของท่านเสียชีวิตก่อนท่านประสูติ"},
+  {title:"วะฮีย์แรก", info:"ราว ค.ศ. 610 · ถ้ำฮิรออ์",
+   text:"ขณะท่านปลีกตัวอยู่ที่ถ้ำฮิรออ์ ญิบรีลได้นำวะฮีย์แรกมา เริ่มด้วยคำว่า อิกเราะอ์ แปลว่า จงอ่าน"},
+  {title:"ฮิจเราะห์", info:"ค.ศ. 622 · สู่มะดีนะฮ์",
+   text:"ท่านอพยพจากมักกะฮ์ไปมะดีนะฮ์ พร้อมอบูบักร์ เหตุการณ์นี้เป็นจุดเริ่มต้นของปฏิทินฮิจเราะห์ศักราช"},
+  {title:"พิชิตมักกะฮ์", info:"ค.ศ. 630",
+   text:"ชาวมุสลิมเข้าสู่มักกะฮ์โดยมีการสู้รบเพียงเล็กน้อย ท่านให้อภัยแก่ชาวเมืองจำนวนมาก และทำลายรูปเจว็ดรอบกะอ์บะฮ์"}
+];
+const app = document.getElementById("app");
+function home() {
+  app.innerHTML = "<header>อัสสะลามุอะลัยกุม<h1>ประวัติศาสตร์อิสลาม</h1>เลือกเรื่องที่อยากอ่าน</header><main>" +
+    stories.map((s, i) =>
+      `<button class="card" onclick="read(${i})"><span class="num">${i+1}</span><span><b>${s.title}</b><br><small>${s.info}</small></span></button>`
+    ).join("") + "</main>";
+  scrollTo(0, 0);
+}
+function read(i) {
+  const s = stories[i];
+  const last = i === stories.length - 1;
+  app.innerHTML = `<main><button class="back" onclick="home()">‹ กลับ</button>
+    <div class="pic">${i+1}</div><h1>${s.title}</h1><small>${s.info}</small><p>${s.text}</p>
+    <button class="btn" onclick="${last ? "home()" : "read(" + (i+1) + ")"}">${last ? "กลับหน้าแรก" : "ตอนต่อไป ›"}</button></main>`;
+  scrollTo(0, 0);
+}
+home();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error)); }
+</script>
+</body>
+</html>
